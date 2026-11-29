@@ -416,6 +416,24 @@
   min-width: 0;
 }
 
+.comments {
+  margin-top: 64px;
+  padding-top: 28px;
+  border-top: 1px solid var(--color-line);
+}
+
+.comments-title {
+  margin: 0 0 18px;
+  font: 800 0.72rem / 1.2 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.comments-embed {
+  min-height: 140px;
+}
+
 .toc-rail {
   position: fixed;
   top: 50%;

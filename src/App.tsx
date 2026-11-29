@@ -101,7 +101,7 @@ function App() {
       />
 
       {currentPost ? (
-        <ArticlePage onNavigate={navigate} post={currentPost} />
+        <ArticlePage onNavigate={navigate} post={currentPost} theme={theme} />
       ) : isAboutPage ? (
         <AboutPage onNavigateHome={() => navigate("home")} />
       ) : (

@@ -1,12 +1,16 @@
+import { GitHubComments } from "./GitHubComments";
 import { MarkdownContent } from "./MarkdownContent";
 import type { BlogPost } from "../types/blog";
 
 type ArticlePageProps = {
   post: BlogPost;
   onNavigate: (slug: string) => void;
+  theme: "light" | "dark";
 };
 
-export function ArticlePage({ post, onNavigate }: ArticlePageProps) {
+const GITHUB_REPO = "codeusb/sexxion-blog";
+
+export function ArticlePage({ post, onNavigate, theme }: ArticlePageProps) {
   return (
     <main className="page page-article">
       <article className="article">
@@ -27,6 +31,12 @@ export function ArticlePage({ post, onNavigate }: ArticlePageProps) {
             <MarkdownContent
               assetBasePath={post.assetBasePath}
               markdown={post.markdown}
+            />
+
+            <GitHubComments
+              repo={GITHUB_REPO}
+              term={post.slug}
+              theme={theme}
             />
           </div>
 
