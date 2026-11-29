@@ -56,11 +56,7 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
         <header className="about-hero">
           <p className="post-kicker">About</p>
           <div className="about-profile">
-            <GitHubAvatar
-              className="about-avatar"
-              fallback="D"
-              src={profile.avatarUrl}
-            />
+            <GitHubAvatar className="about-avatar" src={profile.avatarUrl} />
             <div className="about-profile-body">
               <p className="about-profile-name">
                 {profile.name}

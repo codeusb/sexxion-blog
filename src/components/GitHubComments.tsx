@@ -31,14 +31,41 @@ function UtterancesEmbed({ repo, term, theme }: UtterancesEmbedProps) {
       return;
     }
 
+    let revealTimer = 0;
+    let resizeObserver: ResizeObserver | null = null;
+
+    const reveal = () => {
+      window.clearTimeout(revealTimer);
+      // 等 iframe 完成首次绘制再淡出骨架，避免中间出现空白
+      revealTimer = window.setTimeout(() => setIsReady(true), 260);
+    };
+
     const observer = new MutationObserver(() => {
-      const frame = container.querySelector("iframe.utterances-frame");
+      const frame =
+        container.querySelector<HTMLIFrameElement>("iframe.utterances-frame");
       if (!frame) {
         return;
       }
 
       observer.disconnect();
-      frame.addEventListener("load", () => setIsReady(true), { once: true });
+
+      resizeObserver = new ResizeObserver(() => {
+        if (frame.offsetHeight >= 80) {
+          resizeObserver?.disconnect();
+          reveal();
+        }
+      });
+      resizeObserver.observe(frame);
+
+      frame.addEventListener(
+        "load",
+        () => {
+          if (frame.offsetHeight >= 80) {
+            reveal();
+          }
+        },
+        { once: true }
+      );
     });
     observer.observe(container, { childList: true, subtree: true });
 
@@ -55,6 +82,8 @@ function UtterancesEmbed({ repo, term, theme }: UtterancesEmbedProps) {
 
     return () => {
       observer.disconnect();
+      resizeObserver?.disconnect();
+      window.clearTimeout(revealTimer);
       window.clearTimeout(slowTimer);
       script.remove();
       container.innerHTML = "";
@@ -73,25 +102,26 @@ function UtterancesEmbed({ repo, term, theme }: UtterancesEmbedProps) {
 
   return (
     <div className="comments-body">
-      {isReady ? null : (
-        <div className="comments-loading">
-          <span className="visually-hidden">正在加载评论</span>
-          <span className="comments-skeleton comments-skeleton-meta" />
-          <span className="comments-skeleton comments-skeleton-block" />
-          {isSlow ? (
-            <p className="comments-loading-hint">
-              评论加载较慢，可以
-              <a
-                href={`https://github.com/${repo}/issues?q=${encodeURIComponent(term)}`}
-                rel="noreferrer"
-                target="_blank"
-              >
-                在 GitHub 上查看
-              </a>
-            </p>
-          ) : null}
-        </div>
-      )}
+      <div
+        aria-hidden={isReady}
+        className={`comments-loading${isReady ? " comments-loading-done" : ""}`}
+      >
+        <span className="visually-hidden">正在加载评论</span>
+        <span className="comments-skeleton comments-skeleton-meta" />
+        <span className="comments-skeleton comments-skeleton-block" />
+        {isSlow && !isReady ? (
+          <p className="comments-loading-hint">
+            评论加载较慢，可以
+            <a
+              href={`https://github.com/${repo}/issues?q=${encodeURIComponent(term)}`}
+              rel="noreferrer"
+              target="_blank"
+            >
+              在 GitHub 上查看
+            </a>
+          </p>
+        ) : null}
+      </div>
       <div className="comments-embed" ref={containerRef} />
     </div>
   );

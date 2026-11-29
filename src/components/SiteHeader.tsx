@@ -38,11 +38,7 @@ export function SiteHeader({
           onClick={onNavigateAbout}
           type="button"
         >
-          <GitHubAvatar
-            className="signature-avatar"
-            fallback="D"
-            src={GITHUB_AVATAR_URL}
-          />
+          <GitHubAvatar className="signature-avatar" src={GITHUB_AVATAR_URL} />
         </button>
       </div>
     </header>
