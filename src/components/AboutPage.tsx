@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { loadGitHubProfile, type GitHubProfile } from "../lib/github";
+import { GitHubAvatar } from "./GitHubAvatar";
+import {
+  FALLBACK_PROFILE,
+  loadGitHubProfile,
+  type GitHubProfile,
+} from "../lib/github";
 
 const featuredProjects = [
   {
@@ -19,7 +24,7 @@ type AboutPageProps = {
 };
 
 export function AboutPage({ onNavigateHome }: AboutPageProps) {
-  const [profile, setProfile] = useState<GitHubProfile | null>(null);
+  const [profile, setProfile] = useState<GitHubProfile>(FALLBACK_PROFILE);
 
   useEffect(() => {
     let isActive = true;
@@ -36,9 +41,9 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
   }, []);
 
   const profileMeta = [
-    profile?.location,
-    profile?.publicRepos != null ? `${profile.publicRepos} repos` : null,
-    profile?.followers != null ? `${profile.followers} followers` : null,
+    profile.location,
+    profile.publicRepos != null ? `${profile.publicRepos} repos` : null,
+    profile.followers != null ? `${profile.followers} followers` : null,
   ].filter(Boolean);
 
   return (
@@ -50,32 +55,28 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
 
         <header className="about-hero">
           <p className="post-kicker">About</p>
-          {profile ? (
-            <div className="about-profile">
-              <img
-                alt={profile.name}
-                className="about-avatar"
-                src={profile.avatarUrl}
-              />
-              <div className="about-profile-body">
-                <p className="about-profile-name">
-                  {profile.name}
-                  <a
-                    className="about-profile-login"
-                    href={`https://github.com/${profile.login}`}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    @{profile.login}
-                  </a>
-                </p>
-                <p className="about-profile-bio">{profile.bio}</p>
-                {profileMeta.length > 0 ? (
-                  <p className="about-profile-meta">{profileMeta.join(" · ")}</p>
-                ) : null}
-              </div>
+          <div className="about-profile">
+            <GitHubAvatar
+              className="about-avatar"
+              fallback="D"
+              src={profile.avatarUrl}
+            />
+            <div className="about-profile-body">
+              <p className="about-profile-name">
+                {profile.name}
+                <a
+                  className="about-profile-login"
+                  href={`https://github.com/${profile.login}`}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  @{profile.login}
+                </a>
+              </p>
+              <p className="about-profile-bio">{profile.bio}</p>
+              <p className="about-profile-meta">{profileMeta.join(" · ")}</p>
             </div>
-          ) : null}
+          </div>
           <h1>写代码，做项目，也把过程认真记录下来。</h1>
           <div className="about-copy">
             <p>

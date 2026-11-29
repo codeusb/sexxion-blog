@@ -10,11 +10,14 @@ export type GitHubProfile = {
 
 const GITHUB_LOGIN = 'codeusb'
 
-const FALLBACK_PROFILE: GitHubProfile = {
+// 直接请求头像 CDN，省掉 github.com/codeusb.png 的一次 302 跳转
+export const GITHUB_AVATAR_URL = 'https://avatars.githubusercontent.com/u/75412910?s=192'
+
+export const FALLBACK_PROFILE: GitHubProfile = {
   login: GITHUB_LOGIN,
   name: 'Sexxion',
   bio: 'Attention is all you need.',
-  avatarUrl: `https://github.com/${GITHUB_LOGIN}.png?size=128`,
+  avatarUrl: GITHUB_AVATAR_URL,
   location: 'HangZhou, China',
 }
 

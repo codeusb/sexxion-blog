@@ -1,3 +1,6 @@
+import { GitHubAvatar } from "./GitHubAvatar";
+import { GITHUB_AVATAR_URL } from "../lib/github";
+
 type SiteHeaderProps = {
   onNavigateAbout: () => void
   onNavigateHome: () => void
@@ -35,10 +38,10 @@ export function SiteHeader({
           onClick={onNavigateAbout}
           type="button"
         >
-          <img
-            alt="Sexxion"
+          <GitHubAvatar
             className="signature-avatar"
-            src="https://github.com/codeusb.png?size=96"
+            fallback="D"
+            src={GITHUB_AVATAR_URL}
           />
         </button>
       </div>
