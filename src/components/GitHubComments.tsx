@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type GitHubCommentsProps = {
   repo: string;
@@ -6,15 +6,20 @@ type GitHubCommentsProps = {
   theme: "light" | "dark";
 };
 
+type UtterancesEmbedProps = GitHubCommentsProps;
+
 const UTTERANCES_ORIGIN = "https://utteranc.es";
+const SLOW_LOAD_DELAY = 8000;
 
 function getUtterancesTheme(theme: "light" | "dark") {
   return theme === "dark" ? "github-dark" : "github-light";
 }
 
-export function GitHubComments({ repo, term, theme }: GitHubCommentsProps) {
+function UtterancesEmbed({ repo, term, theme }: UtterancesEmbedProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const themeRef = useRef(theme);
+  const [isReady, setIsReady] = useState(false);
+  const [isSlow, setIsSlow] = useState(false);
 
   useEffect(() => {
     themeRef.current = theme;
@@ -26,7 +31,16 @@ export function GitHubComments({ repo, term, theme }: GitHubCommentsProps) {
       return;
     }
 
-    container.innerHTML = "";
+    const observer = new MutationObserver(() => {
+      const frame = container.querySelector("iframe.utterances-frame");
+      if (!frame) {
+        return;
+      }
+
+      observer.disconnect();
+      frame.addEventListener("load", () => setIsReady(true), { once: true });
+    });
+    observer.observe(container, { childList: true, subtree: true });
 
     const script = document.createElement("script");
     script.src = `${UTTERANCES_ORIGIN}/client.js`;
@@ -36,6 +50,15 @@ export function GitHubComments({ repo, term, theme }: GitHubCommentsProps) {
     script.setAttribute("issue-term", term);
     script.setAttribute("theme", getUtterancesTheme(themeRef.current));
     container.appendChild(script);
+
+    const slowTimer = window.setTimeout(() => setIsSlow(true), SLOW_LOAD_DELAY);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(slowTimer);
+      script.remove();
+      container.innerHTML = "";
+    };
   }, [repo, term]);
 
   useEffect(() => {
@@ -49,9 +72,41 @@ export function GitHubComments({ repo, term, theme }: GitHubCommentsProps) {
   }, [theme]);
 
   return (
+    <div className="comments-body">
+      {isReady ? null : (
+        <div className="comments-loading">
+          <span className="visually-hidden">正在加载评论</span>
+          <span className="comments-skeleton comments-skeleton-meta" />
+          <span className="comments-skeleton comments-skeleton-block" />
+          {isSlow ? (
+            <p className="comments-loading-hint">
+              评论加载较慢，可以
+              <a
+                href={`https://github.com/${repo}/issues?q=${encodeURIComponent(term)}`}
+                rel="noreferrer"
+                target="_blank"
+              >
+                在 GitHub 上查看
+              </a>
+            </p>
+          ) : null}
+        </div>
+      )}
+      <div className="comments-embed" ref={containerRef} />
+    </div>
+  );
+}
+
+export function GitHubComments({ repo, term, theme }: GitHubCommentsProps) {
+  return (
     <section className="comments" aria-label="comments">
       <p className="comments-title">Comments</p>
-      <div className="comments-embed" ref={containerRef} />
+      <UtterancesEmbed
+        key={`${repo}/${term}`}
+        repo={repo}
+        term={term}
+        theme={theme}
+      />
     </section>
   );
 }
