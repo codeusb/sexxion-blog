@@ -35,7 +35,11 @@ export function SiteHeader({
           onClick={onNavigateAbout}
           type="button"
         >
-          <span className="signature-avatar">D</span>
+          <img
+            alt="Sexxion"
+            className="signature-avatar"
+            src="https://github.com/codeusb.png?size=96"
+          />
         </button>
       </div>
     </header>
