@@ -506,6 +506,11 @@
 
 .comments-embed {
   min-height: 140px;
+  visibility: hidden;
+}
+
+.comments-embed-ready {
+  visibility: visible;
 }
 
 .comments-body {
@@ -519,17 +524,10 @@
   align-content: start;
   gap: 12px;
   padding-top: 2px;
-  opacity: 1;
-  transition: opacity 0.22s ease;
 }
 
 .comments-loading-done {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.comments-loading-done .comments-skeleton {
-  animation: none;
+  display: none;
 }
 
 .comments-skeleton {

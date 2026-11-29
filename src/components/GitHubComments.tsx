@@ -122,7 +122,10 @@ function UtterancesEmbed({ repo, term, theme }: UtterancesEmbedProps) {
           </p>
         ) : null}
       </div>
-      <div className="comments-embed" ref={containerRef} />
+      <div
+        className={`comments-embed${isReady ? " comments-embed-ready" : ""}`}
+        ref={containerRef}
+      />
     </div>
   );
 }
