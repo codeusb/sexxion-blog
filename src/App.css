@@ -506,11 +506,12 @@
 
 .comments-embed {
   min-height: 140px;
-  visibility: hidden;
+  opacity: 0;
+  transition: opacity 120ms ease;
 }
 
 .comments-embed-ready {
-  visibility: visible;
+  opacity: 1;
 }
 
 .comments-body {
