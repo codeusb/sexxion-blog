@@ -9,6 +9,39 @@
   --color-accent-strong: #cc2f7a;
   --color-tag-bg: rgba(239, 91, 155, 0.1);
   --color-callout-bg: rgba(239, 91, 155, 0.08);
+  --color-surface: rgba(255, 255, 255, 0.56);
+  --color-accent-line: rgba(239, 91, 155, 0.3);
+  --color-link-underline: rgba(239, 91, 155, 0.45);
+  --color-toc-dot: rgba(52, 44, 64, 0.2);
+  --color-tooltip-bg: rgba(255, 255, 255, 0.92);
+  --color-selection: rgba(239, 91, 155, 0.18);
+
+  /* 代码块恒定深色，浅/暗主题共用同一套取值 */
+  --color-code-bg: linear-gradient(
+    180deg,
+    rgba(46, 54, 71, 0.96),
+    rgba(35, 42, 56, 0.98)
+  );
+  --color-code-fg: #f5eef9;
+  --color-code-border: rgba(27, 31, 42, 0.12);
+  --color-code-button-bg: rgba(255, 255, 255, 0.06);
+  --color-code-button-bg-hover: rgba(255, 255, 255, 0.1);
+  --color-code-button-border: rgba(255, 255, 255, 0.1);
+  --color-code-button-border-hover: rgba(255, 255, 255, 0.18);
+
+  /* 图片 / iframe 画布：暗色下仍保持浅底，避免透明图糊掉 */
+  --color-media-canvas: #ffffff;
+
+  --radius-pill: 999px;
+  --radius-card: 18px;
+  --radius-media: 22px;
+
+  --shadow-toggle:
+    0 8px 22px rgba(18, 15, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --shadow-panel:
+    0 18px 40px rgba(25, 18, 36, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --shadow-tooltip: 0 10px 30px rgba(20, 17, 27, 0.08);
+  --shadow-media: 0 28px 60px rgba(18, 15, 23, 0.08);
 
   --font-display:
     'Arial Rounded MT Bold', 'Nunito', ui-rounded, 'SF Pro Rounded',
@@ -46,6 +79,19 @@
   --color-accent-strong: #ffc1dd;
   --color-tag-bg: rgba(240, 140, 188, 0.14);
   --color-callout-bg: rgba(240, 140, 188, 0.1);
+  --color-surface: var(--color-panel);
+  --color-accent-line: rgba(240, 140, 188, 0.34);
+  --color-link-underline: rgba(240, 140, 188, 0.48);
+  --color-toc-dot: rgba(232, 224, 236, 0.24);
+  --color-tooltip-bg: rgba(26, 31, 41, 0.94);
+  --color-selection: rgba(240, 140, 188, 0.26);
+
+  --shadow-toggle:
+    0 10px 22px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-panel:
+    0 18px 40px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-tooltip: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-media: 0 28px 60px rgba(0, 0, 0, 0.36);
   color-scheme: dark;
 }
 
@@ -114,5 +160,5 @@ img {
 }
 
 ::selection {
-  background: rgba(239, 91, 155, 0.18);
+  background: var(--color-selection);
 }
