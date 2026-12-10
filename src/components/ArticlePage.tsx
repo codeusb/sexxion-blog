@@ -1,4 +1,4 @@
-import { GitHubComments } from "./GitHubComments";
+import { GiscusComments } from "./GiscusComments";
 import { MarkdownContent } from "./MarkdownContent";
 import type { BlogPost } from "../types/blog";
 
@@ -33,7 +33,7 @@ export function ArticlePage({ post, onNavigate, theme }: ArticlePageProps) {
               markdown={post.markdown}
             />
 
-            <GitHubComments
+            <GiscusComments
               repo={GITHUB_REPO}
               term={post.slug}
               theme={theme}
