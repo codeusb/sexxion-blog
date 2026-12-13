@@ -4,6 +4,7 @@ import { ArticlePage } from "./components/ArticlePage";
 import { HomePage } from "./components/HomePage";
 import { SiteHeader } from "./components/SiteHeader";
 import { allPosts } from "./lib/blog";
+import { trackPageView } from "./lib/analytics";
 import "./App.css";
 
 const BASE_URL = import.meta.env.BASE_URL;
@@ -73,8 +74,10 @@ function App() {
   const isAboutPage = path === "about";
 
   useEffect(() => {
-    document.title = currentPost ? `${currentPost.title}` : "sexxion";
-  }, [currentPost, isAboutPage]);
+    const title = currentPost ? `${currentPost.title}` : "sexxion";
+    document.title = title;
+    trackPageView(`${window.location.pathname}${window.location.search}`, title);
+  }, [currentPost, isAboutPage, path]);
 
   const navigate = (nextPath: string) => {
     const basePath = BASE_URL.replace(/\/+$/, "");

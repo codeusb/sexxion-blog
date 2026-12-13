@@ -13,6 +13,18 @@
     <link rel="alternate" type="text/markdown" title="Markdown version" href="/sexxion-blog/index.md" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>sexxion-blog</title>
+    <script>
+      if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0W8TN966DZ';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-0W8TN966DZ', { send_page_view: false });
+      }
+    </script>
     <style>
       .visually-hidden {
         position: absolute;
