@@ -8,17 +8,9 @@ type HomePageProps = {
 export function HomePage({ posts, onOpenPost }: HomePageProps) {
   return (
     <main className="page home">
-      <header className="hero">
-        <h1 className="hero__title">sexxion</h1>
-        <p className="hero__subtitle">
-          写代码，做项目，也把过程认真记录下来。
-        </p>
-      </header>
-
       <section className="recent" aria-label="文章列表">
         <div className="recent__header">
           <h2>最新文章</h2>
-          <span className="recent__count">{posts.length} 篇</span>
         </div>
 
         <div className="post-list">
