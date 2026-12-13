@@ -11,6 +11,7 @@ export type BlogPost = {
   dateLabel: string
   tags: string[]
   readingTime: string
+  summary: string
   markdown: string
   toc: TocItem[]
   assetBasePath: string

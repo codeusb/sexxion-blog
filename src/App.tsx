@@ -67,6 +67,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
     window.localStorage.setItem("theme", theme);
   }, [theme]);
 
@@ -97,19 +98,22 @@ function App() {
   return (
     <div className="shell">
       <SiteHeader
+        activePage={isAboutPage ? "about" : "home"}
         onNavigateAbout={() => navigate("about")}
         onNavigateHome={() => navigate("home")}
         onToggleTheme={toggleTheme}
         theme={theme}
       />
 
-      {currentPost ? (
-        <ArticlePage onNavigate={navigate} post={currentPost} theme={theme} />
-      ) : isAboutPage ? (
-        <AboutPage onNavigateHome={() => navigate("home")} />
-      ) : (
-        <HomePage onOpenPost={navigate} posts={allPosts} />
-      )}
+      <div className="shell__content">
+        {currentPost ? (
+          <ArticlePage onNavigate={navigate} post={currentPost} theme={theme} />
+        ) : isAboutPage ? (
+          <AboutPage onNavigateHome={() => navigate("home")} />
+        ) : (
+          <HomePage onOpenPost={navigate} posts={allPosts} />
+        )}
+      </div>
     </div>
   );
 }

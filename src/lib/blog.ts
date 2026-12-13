@@ -1,6 +1,6 @@
 import { toString } from 'mdast-util-to-string'
 import { unified } from 'unified'
-import { visit } from 'unist-util-visit'
+import { visit, EXIT } from 'unist-util-visit'
 import remarkGfm from 'remark-gfm'
 import remarkParse from 'remark-parse'
 import type { BlogPost, TocItem } from '../types/blog'
@@ -33,6 +33,7 @@ function parsePost(path: string, raw: string): BlogPost {
     dateLabel: formatDate(date),
     tags: splitTags(frontmatter.tags),
     readingTime: estimateReadingTime(content),
+    summary: extractSummary(content),
     markdown: content,
     toc: extractToc(content),
     assetBasePath: `/blogs/${slug}/`,
@@ -126,6 +127,22 @@ function splitTags(value?: string) {
     .split(',')
     .map((tag) => tag.trim())
     .filter(Boolean)
+}
+
+function extractSummary(markdown: string) {
+  const tree = unified().use(remarkParse).use(remarkGfm).parse(markdown)
+  let summary = ''
+
+  visit(tree, 'paragraph', (node) => {
+    const text = toString(node).replace(/\s+/g, ' ').trim()
+    if (text) {
+      summary = text
+      return EXIT
+    }
+    return undefined
+  })
+
+  return summary.length > 120 ? `${summary.slice(0, 120)}…` : summary
 }
 
 function estimateReadingTime(content: string) {

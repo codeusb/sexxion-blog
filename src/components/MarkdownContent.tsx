@@ -1,6 +1,7 @@
 import ReactMarkdown from 'react-markdown'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
+import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 
 type MarkdownContentProps = {
@@ -27,7 +28,7 @@ export function MarkdownContent({
   const sections = splitEmbeddedFrames(markdown)
 
   return (
-    <div className="article-markdown">
+    <div className="md-body" lang="en">
       {sections.map((section, index) => {
         if (section.type === 'iframe') {
           return (
@@ -46,36 +47,6 @@ export function MarkdownContent({
             rehypePlugins={[rehypeSlug]}
             remarkPlugins={[remarkGfm]}
             components={{
-              h2: ({ children, ...props }) => (
-                <h2 className="article-heading-l2" {...props}>
-                  {children}
-                </h2>
-              ),
-              h3: ({ children, ...props }) => (
-                <h3 className="article-subheading" {...props}>
-                  {children}
-                </h3>
-              ),
-              p: ({ children, ...props }) => (
-                <p className="article-paragraph" {...props}>
-                  {children}
-                </p>
-              ),
-              ul: ({ children, ...props }) => (
-                <ul className="article-list" {...props}>
-                  {children}
-                </ul>
-              ),
-              ol: ({ children, ...props }) => (
-                <ol className="article-list" {...props}>
-                  {children}
-                </ol>
-              ),
-              blockquote: ({ children, ...props }) => (
-                <blockquote className="callout" {...props}>
-                  {children}
-                </blockquote>
-              ),
               pre: ({ children }) => <>{children}</>,
               code: ({ children, className, ...props }) => {
                 const code = String(children).replace(/\n$/, '')
@@ -91,12 +62,10 @@ export function MarkdownContent({
 
                 return <CodeBlock className={className} code={code} />
               },
-              hr: (props) => <hr className="article-rule" {...props} />,
               a: ({ href, children, ...props }) => {
                 const isExternal = href?.startsWith('http://') || href?.startsWith('https://')
                 return (
                   <a
-                    className="inline-link"
                     href={href}
                     rel={isExternal ? 'noreferrer' : undefined}
                     target={isExternal ? '_blank' : undefined}
@@ -107,7 +76,7 @@ export function MarkdownContent({
                 )
               },
               img: ({ src, alt, ...props }) => (
-                <figure className="article-figure">
+                <figure className="md-figure">
                   <img
                     alt={alt || ''}
                     src={resolveAssetPath(src, assetBasePath)}
@@ -137,7 +106,7 @@ function EmbeddedFrame({
 }) {
   return (
     <figure
-      className="article-embed-frame"
+      className="md-figure md-embed"
       style={{ '--embed-frame-height': `${height}px` } as CSSProperties}
     >
       <iframe
@@ -159,29 +128,41 @@ function CodeBlock({
   className?: string
   code: string
 }) {
+  const [copied, setCopied] = useState(false)
+  const language = className?.replace('language-', '') || 'text'
+
+  useEffect(() => {
+    if (!copied) {
+      return
+    }
+
+    const timer = window.setTimeout(() => setCopied(false), 1600)
+    return () => window.clearTimeout(timer)
+  }, [copied])
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(code)
+      setCopied(true)
     } catch {
       console.error('Failed to copy code')
     }
   }
 
   return (
-    <div className="code-block-shell">
-      <button
-        aria-label="Copy code"
-        className="code-copy-button"
-        onClick={handleCopy}
-        title="Copy code"
-        type="button"
-      >
-        <span className="code-copy-icon" aria-hidden="true">
-          <span className="code-copy-square code-copy-square-back" />
-          <span className="code-copy-square code-copy-square-front" />
-        </span>
-      </button>
-      <pre className="code-block">
+    <div className="md-code">
+      <div className="md-code__header">
+        <span className="md-code__lang">{language}</span>
+        <button
+          aria-label="复制代码"
+          className="md-code__copy"
+          onClick={handleCopy}
+          type="button"
+        >
+          {copied ? '已复制' : '复制'}
+        </button>
+      </div>
+      <pre>
         <code className={className}>{code}</code>
       </pre>
     </div>

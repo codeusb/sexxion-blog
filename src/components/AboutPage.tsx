@@ -48,20 +48,34 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
 
   return (
     <main className="page page-about">
-      <section className="about-page">
-        <button className="back-link" onClick={onNavigateHome}>
-          Back to home
+      <div className="about">
+        <button className="back-link" onClick={onNavigateHome} type="button">
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="14"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.8"
+            viewBox="0 0 24 24"
+            width="14"
+          >
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          返回首页
         </button>
 
-        <header className="about-hero">
-          <p className="post-kicker">About</p>
-          <div className="about-profile">
-            <GitHubAvatar className="about-avatar" src={profile.avatarUrl} />
-            <div className="about-profile-body">
-              <p className="about-profile-name">
+        <header className="about__header">
+          <p className="about__eyebrow">About</p>
+
+          <div className="about__profile">
+            <GitHubAvatar className="about__avatar" src={profile.avatarUrl} />
+            <div className="about__profile-body">
+              <p className="about__name">
                 {profile.name}
                 <a
-                  className="about-profile-login"
+                  className="about__login"
                   href={`https://github.com/${profile.login}`}
                   rel="noreferrer"
                   target="_blank"
@@ -69,12 +83,16 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
                   @{profile.login}
                 </a>
               </p>
-              <p className="about-profile-bio">{profile.bio}</p>
-              <p className="about-profile-meta">{profileMeta.join(" · ")}</p>
+              <p className="about__bio">{profile.bio}</p>
+              <p className="about__meta">{profileMeta.join(" · ")}</p>
             </div>
           </div>
-          <h1>写代码，做项目，也把过程认真记录下来。</h1>
-          <div className="about-copy">
+
+          <h1 className="about__title">
+            写代码，做项目，也把过程认真记录下来。
+          </h1>
+
+          <div className="about__copy">
             <p>
               我是一名前端方向的开发者，目前主要关注浏览器机制、React
               应用架构，以及把复杂问题拆解清楚的表达方式。
@@ -83,9 +101,9 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
           </div>
         </header>
 
-        <section className="about-section">
-          <p className="post-kicker">Projects</p>
-          <div className="about-cards">
+        <section className="about__section">
+          <h2 className="about__section-title">项目</h2>
+          <div className="about__cards">
             {featuredProjects.map((project) => (
               <a
                 className="about-card"
@@ -101,9 +119,9 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
           </div>
         </section>
 
-        <section className="about-section">
-          <p className="post-kicker">Elsewhere</p>
-          <div className="about-links" aria-label="social links">
+        <section className="about__section">
+          <h2 className="about__section-title">其他</h2>
+          <div className="about__links" aria-label="social links">
             {socialLinks.map((link) => (
               <a
                 className="about-link"
@@ -117,7 +135,7 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
             ))}
           </div>
         </section>
-      </section>
+      </div>
     </main>
   );
 }

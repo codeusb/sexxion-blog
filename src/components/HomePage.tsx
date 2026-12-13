@@ -7,29 +7,46 @@ type HomePageProps = {
 
 export function HomePage({ posts, onOpenPost }: HomePageProps) {
   return (
-    <main className="page page-home">
-      <section className="post-list" aria-label="posts">
-        {posts.map((post) => (
-          <article className="post-card" key={post.slug}>
+    <main className="page home">
+      <header className="hero">
+        <h1 className="hero__title">sexxion</h1>
+        <p className="hero__subtitle">
+          写代码，做项目，也把过程认真记录下来。
+        </p>
+      </header>
+
+      <section className="recent" aria-label="文章列表">
+        <div className="recent__header">
+          <h2>最新文章</h2>
+          <span className="recent__count">{posts.length} 篇</span>
+        </div>
+
+        <div className="post-list">
+          {posts.map((post) => (
             <button
-              className="post-title"
+              className="post-item"
+              key={post.slug}
               onClick={() => onOpenPost(post.slug)}
+              type="button"
             >
-              {post.title}
+              <span className="post-item__row">
+                <span className="post-item__title">{post.title}</span>
+                <span className="post-item__date">{post.dateLabel}</span>
+              </span>
+              {post.summary ? (
+                <span className="post-item__summary">{post.summary}</span>
+              ) : null}
+              <span className="post-item__meta">
+                <span>{post.readingTime}</span>
+                {post.tags.map((tag) => (
+                  <span className="post-item__tag" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </span>
             </button>
-            <p className="post-meta">
-              <span>{post.dateLabel}</span>
-              <span>{post.readingTime}</span>
-            </p>
-            <div className="post-tags" aria-label="tags">
-              {post.tags.map((tag) => (
-                <span className="tag" key={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </article>
-        ))}
+          ))}
+        </div>
       </section>
     </main>
   );
