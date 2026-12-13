@@ -9,8 +9,9 @@ import {
 type FeaturedProject = {
   name: string;
   description: string;
-  repo: string;
-  /** 仅公开且有对外站点时填写；私有仓库不展示站点入口 */
+  /** 仅公开仓库填写，私有仓库不展示 GitHub 入口 */
+  repo?: string;
+  /** 仅公开且有对外站点时填写；没有公开站点则不展示入口 */
   site?: string;
 };
 
@@ -47,7 +48,7 @@ const featuredProjects: FeaturedProject[] = [
     name: "showtime",
     description:
       "《时代周刊》历史封面归档浏览，以及封面魔咒主题的量化回测工具。",
-    repo: "https://github.com/codeusb/showtime",
+    // 仓库为私有，仅保留线上站点入口
     site: "https://showtime-covers.pages.dev",
   },
 ];
@@ -141,30 +142,34 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
               <article className="about-card" key={project.name}>
                 <div className="about-card__head">
                   <strong>{project.name}</strong>
-                  <div className="about-card__links">
-                    {project.site ? (
-                      <a
-                        aria-label={`${project.name} 网站`}
-                        className="about-card__icon"
-                        href={project.site}
-                        rel="noreferrer"
-                        target="_blank"
-                        title="访问网站"
-                      >
-                        <GlobeIcon />
-                      </a>
-                    ) : null}
-                    <a
-                      aria-label={`${project.name} 的 GitHub 仓库`}
-                      className="about-card__icon"
-                      href={project.repo}
-                      rel="noreferrer"
-                      target="_blank"
-                      title="GitHub 仓库"
-                    >
-                      <GitHubIcon />
-                    </a>
-                  </div>
+                  {project.site || project.repo ? (
+                    <div className="about-card__links">
+                      {project.site ? (
+                        <a
+                          aria-label={`${project.name} 网站`}
+                          className="about-card__icon"
+                          href={project.site}
+                          rel="noreferrer"
+                          target="_blank"
+                          title="访问网站"
+                        >
+                          <GlobeIcon />
+                        </a>
+                      ) : null}
+                      {project.repo ? (
+                        <a
+                          aria-label={`${project.name} 的 GitHub 仓库`}
+                          className="about-card__icon"
+                          href={project.repo}
+                          rel="noreferrer"
+                          target="_blank"
+                          title="GitHub 仓库"
+                        >
+                          <GitHubIcon />
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
                 <p>{project.description}</p>
               </article>
