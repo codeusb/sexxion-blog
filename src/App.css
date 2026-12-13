@@ -837,15 +837,6 @@ html[data-theme='dark'] .topbar {
   font-variant-numeric: tabular-nums;
 }
 
-.about__title {
-  margin: 8px 0 0;
-  color: var(--mat-sys-on-surface);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-}
-
 .about__copy {
   display: grid;
   gap: 12px;
@@ -879,24 +870,26 @@ html[data-theme='dark'] .topbar {
 
 .about-card {
   display: block;
-  padding: 16px 18px;
+  padding: 14px 16px;
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: var(--mat-sys-corner-medium);
   background: var(--mat-sys-surface-container-low);
-  color: inherit;
-  text-decoration: none;
   transition: border-color 0.15s, background-color 0.15s;
 }
 
-.about-card:hover,
-.about-card:focus-visible {
-  border-color: color-mix(in srgb, var(--mat-sys-primary) 45%, transparent);
-  background: var(--mat-sys-surface-container);
+.about-card:hover {
+  border-color: color-mix(in srgb, var(--mat-sys-primary) 35%, transparent);
+}
+
+.about-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
 }
 
 .about-card strong {
-  display: block;
-  margin-bottom: 6px;
   color: var(--mat-sys-on-surface);
   font-family: var(--app-font-mono);
   font-size: 15px;
@@ -908,6 +901,33 @@ html[data-theme='dark'] .topbar {
   color: var(--mat-sys-on-surface-variant);
   font-size: 14px;
   line-height: 1.7;
+}
+
+.about-card__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.about-card__icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--mat-sys-corner-small);
+  color: var(--mat-sys-on-surface-variant);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.about-card__icon:hover {
+  background: color-mix(in srgb, var(--mat-sys-primary) 10%, transparent);
+  color: var(--mat-sys-primary);
+}
+
+.about-card__icon:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: -2px;
+  color: var(--mat-sys-primary);
 }
 
 .about__links {
@@ -1350,10 +1370,6 @@ html[data-theme='dark'] .topbar {
 
   .about {
     padding: 24px 16px 48px;
-  }
-
-  .about__title {
-    font-size: 24px;
   }
 
   .about__profile {

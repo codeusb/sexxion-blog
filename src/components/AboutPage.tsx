@@ -6,11 +6,49 @@ import {
   type GitHubProfile,
 } from "../lib/github";
 
-const featuredProjects = [
+type FeaturedProject = {
+  name: string;
+  description: string;
+  repo: string;
+  /** 仅公开且有对外站点时填写；私有仓库不展示站点入口 */
+  site?: string;
+};
+
+const featuredProjects: FeaturedProject[] = [
   {
-    name: "sexxion-blog",
-    href: "https://github.com/codeusb/sexxion-blog",
-    description: "这个博客本身。用来记录前端、浏览器和工程实践的学习过程。",
+    name: "gitfeed",
+    description:
+      "把单个 Git 仓库当作后端与数据库的个人 RSS 阅读器，零服务器成本。",
+    repo: "https://github.com/codeusb/gitfeed",
+    site: "https://gitfeed.pages.dev",
+  },
+  {
+    name: "ding-doc-md",
+    description:
+      "钉钉文档转 Markdown 在线工具，粘贴内容即可整理为标准 Markdown。",
+    repo: "https://github.com/codeusb/ding-doc-md",
+    site: "https://ding-doc-md.pages.dev",
+  },
+  {
+    name: "markdown-to-image",
+    description:
+      "浏览器侧边栏扩展与在线工作台，把 Markdown 一键排版导出为高清 PNG。",
+    repo: "https://github.com/codeusb/markdown-to-image",
+    site: "https://markdown-to-image-cqm.pages.dev",
+  },
+  {
+    name: "vite-plugin-llm-friendly",
+    description:
+      "让 Vite 站点自动生成结构化 Markdown 与 /llms.txt 索引的构建插件。",
+    repo: "https://github.com/codeusb/vite-plugin-llm-friendly",
+    site: "https://vite-plugin-llm-friendly.pages.dev",
+  },
+  {
+    name: "showtime",
+    description:
+      "《时代周刊》历史封面归档浏览，以及封面魔咒主题的量化回测工具。",
+    repo: "https://github.com/codeusb/showtime",
+    site: "https://showtime-covers.pages.dev",
   },
 ];
 
@@ -88,16 +126,11 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
             </div>
           </div>
 
-          <h1 className="about__title">
-            写代码，做项目，也把过程认真记录下来。
-          </h1>
-
           <div className="about__copy">
             <p>
               我是一名前端方向的开发者，目前主要关注浏览器机制、React
               应用架构，以及把复杂问题拆解清楚的表达方式。
             </p>
-            <p>todo</p>
           </div>
         </header>
 
@@ -105,16 +138,36 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
           <h2 className="about__section-title">项目</h2>
           <div className="about__cards">
             {featuredProjects.map((project) => (
-              <a
-                className="about-card"
-                href={project.href}
-                key={project.name}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <strong>{project.name}</strong>
+              <article className="about-card" key={project.name}>
+                <div className="about-card__head">
+                  <strong>{project.name}</strong>
+                  <div className="about-card__links">
+                    {project.site ? (
+                      <a
+                        aria-label={`${project.name} 网站`}
+                        className="about-card__icon"
+                        href={project.site}
+                        rel="noreferrer"
+                        target="_blank"
+                        title="访问网站"
+                      >
+                        <GlobeIcon />
+                      </a>
+                    ) : null}
+                    <a
+                      aria-label={`${project.name} 的 GitHub 仓库`}
+                      className="about-card__icon"
+                      href={project.repo}
+                      rel="noreferrer"
+                      target="_blank"
+                      title="GitHub 仓库"
+                    >
+                      <GitHubIcon />
+                    </a>
+                  </div>
+                </div>
                 <p>{project.description}</p>
-              </a>
+              </article>
             ))}
           </div>
         </section>
@@ -137,5 +190,39 @@ export function AboutPage({ onNavigateHome }: AboutPageProps) {
         </section>
       </div>
     </main>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="17"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.7"
+      viewBox="0 0 24 24"
+      width="17"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18" />
+      <path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+    </svg>
+  );
+}
+
+function GitHubIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      fill="currentColor"
+      height="17"
+      viewBox="0 0 16 16"
+      width="17"
+    >
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+    </svg>
   );
 }
