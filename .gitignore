@@ -25,3 +25,9 @@ dist-ssr
 
 # Generated during build
 public/blogs
+
+# WorkBuddy workspace memory
+.workbuddy
+
+# Local test screenshots
+.screenshots
